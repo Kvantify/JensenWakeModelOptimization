@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 212 30% 7%;
+    --foreground: 210 22% 93%;
+
+    --card: 212 27% 10%;
+    --card-foreground: 210 22% 93%;
+
+    --popover: 212 27% 11%;
+    --popover-foreground: 210 22% 93%;
+
+    /* Muted steel blue: the single accent color */
+    --primary: 205 42% 66%;
+    --primary-foreground: 212 32% 8%;
+
+    --secondary: 212 18% 22%;
+    --secondary-foreground: 210 22% 93%;
+
+    --muted: 212 20% 14%;
+    --muted-foreground: 212 12% 60%;
+
+    --accent: 212 20% 17%;
+    --accent-foreground: 210 22% 93%;
+
+    --destructive: 6 58% 58%;
+    --destructive-foreground: 210 22% 96%;
+
+    --warning: 38 62% 62%;
+
+    --border: 212 18% 17%;
+    --input: 212 18% 20%;
+    --ring: 205 42% 66%;
+
+    --radius: 0.625rem;
+
+    --gradient-ocean: radial-gradient(ellipse 90% 80% at 50% 40%, hsl(206 45% 12%) 0%, hsl(210 50% 6%) 75%);
+    --gradient-panel: linear-gradient(180deg, hsl(212 27% 9.5%) 0%, hsl(212 30% 8%) 100%);
+
+    --shadow-panel: 0 1px 0 hsl(0 0% 100% / 0.03) inset, 0 10px 30px hsl(212 60% 2% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-white/[0.06] bg-card/80 shadow-panel backdrop-blur-md;
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground;
+  }
+
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+}

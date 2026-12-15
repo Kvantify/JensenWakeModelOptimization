@@ -1,0 +1,26 @@
+[package]
+name = "greedy_rust_solver"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "greedy_rust_solver"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"] }
+numpy = "0.22"
+
+[profile.release]
+opt-level = 3
+lto = "fat"              # "fat" LTO is more aggressive than "true"
+codegen-units = 1
+strip = true
+
+# Optional: CPU-specific optimizations (uncomment if targeting specific CPU)
+# [profile.release.package."*"]
+# opt-level = 3
+
+# Optional: target-specific optimizations
+# Add these as rustflags in .cargo/config.toml or as environment variable:
+# RUSTFLAGS="-C target-cpu=native"

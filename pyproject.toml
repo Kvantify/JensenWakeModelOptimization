@@ -1,0 +1,101 @@
+# ===============================
+# Ruff Configuration (Modern Layout)
+# ===============================
+# Ruff is a fast Python linter, formatter, and import sorter.
+# This configuration aligns with strict type-checking and clear documentation practices.
+# It complements Pyright in "strict" mode by enforcing consistency, readability, and code hygiene.
+
+[tool.ruff]
+
+# --- Basic configuration ---
+
+target-version = "py312"
+# Specifies the Python version Ruff should target.
+# This affects rules that depend on syntax or features available in that version
+# (e.g., pattern matching, walrus operator).
+
+line-length = 100
+# Sets the maximum allowed line length for code and docstrings.
+# 100 characters is slightly more generous than PEP 8’s 79, balancing readability and compactness.
+
+extend-exclude = ["build", "dist", ".venv"]
+# Excludes directories that should never be linted, such as build artifacts or virtual environments.
+# Helps Ruff avoid wasting time scanning irrelevant files.
+
+respect-gitignore = true
+# Ensures Ruff respects patterns listed in `.gitignore`.
+# This prevents linting or formatting files that are intentionally excluded from version control.
+
+# --- Linting Configuration ---
+# Top-level select/ignore/etc. are deprecated; these should now go under [tool.ruff.lint]
+
+[tool.ruff.lint]
+
+# --- Select rulesets ---
+select = [
+    "E",   # pycodestyle errors (e.g., indentation, spacing, blank lines)
+    "F",   # pyflakes errors (e.g., unused imports, undefined names)
+    "W",   # pycodestyle warnings
+    "I",   # isort import ordering and grouping
+    "N",   # naming conventions (variable, class, and function names)
+    "D",   # pydocstyle for enforcing docstring rules
+    "UP",  # pyupgrade for keeping syntax modern (e.g., f-strings, type hints)
+    "ANN", # annotation rules (type hints and function signatures)
+    "TID", # tidy imports (no relative imports, no wildcards, etc.)
+    "PL",  # pylint-inspired rules (broader code quality checks)
+    "SIM", # simplify rules (flag overly complex or redundant constructs)
+    "RUF"  # Ruff-specific checks (unique to Ruff, e.g., performance or clarity)
+]
+# The above selection gives strong coverage: style, naming, imports, docstrings, and type safety.
+
+# --- Ignore specific rules ---
+ignore = [
+    "D105", # Ignore missing docstring for magic methods like __repr__, __str__, etc.
+    "D107", # Ignore missing docstring for __init__ methods (docstrings on the class usually suffice)
+    "PLC0415", # Allow imports not at module level (needed to avoid circular imports)
+]
+# These rules are intentionally ignored to reduce verbosity while keeping meaningful documentation enforcement.
+
+# --- Extend per-file ignores ---
+extend-per-file-ignores = { "tests/**/*.py" = ["ANN"] }
+# Allows certain files or directories to ignore specific rule categories.
+# In test files, we ignore annotation (type hint) rules.
+# Tests often use dynamic data and concise lambda-style helpers where annotations add little value.
+
+# --- Docstring conventions ---
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+# Enforces the Google docstring style (compatible with Sphinx and Napoleon).
+# Example format:
+#   Args:
+#       x (float): Description of x.
+#   Returns:
+#       float: Description of return value.
+
+# --- Import sorting (isort built-in) ---
+[tool.ruff.lint.isort]
+combine-as-imports = true
+# Combines multiple `as` imports from the same module into one line for readability.
+
+known-first-party = ["your_project_name"]
+# Replace with your actual project root/package name.
+# Ensures your project’s imports are grouped correctly (separating stdlib, third-party, and first-party).
+
+# --- Formatting (Ruff Formatter, optional but recommended) ---
+[tool.ruff.format]
+quote-style = "double"
+# Enforces double quotes for strings across the project for consistency.
+
+indent-style = "space"
+# Enforces the use of spaces instead of tabs for indentation.
+
+skip-magic-trailing-comma = false
+# Ensures Ruff follows the “magic trailing comma” rule.
+# If a collection (list, tuple, dict, etc.) has a trailing comma, Ruff may choose multiline formatting.
+
+line-ending = "lf"
+# Forces Unix-style line endings (LF) to maintain consistency across environments (macOS/Linux/Windows).
+
+docstring-code-format = true
+# Automatically formats code examples inside docstrings for readability and correctness.
+# Keeps your inline examples and `::` code blocks consistent.

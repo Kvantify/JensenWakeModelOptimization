@@ -1,0 +1,12 @@
+maturin==1.9.6
+numpy==2.3.3
+tqdm==4.67.1
+scipy==1.16.2
+pymoo==0.6.1.5
+numba==0.62.1
+rich==14.1.0
+ruff==0.14.0
+flask==3.1.0
+flask-cors==5.0.0
+matplotlib
+pytest

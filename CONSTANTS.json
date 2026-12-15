@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Physical and Model Constants for Wind Farm Optimization. These constants are based on the Jensen Wake Model and standard wind turbine physics.",
+  "physical": {
+    "description": "Physical constants for wind farm calculations",
+    "airDensity": {
+      "value": 1.225,
+      "unit": "kg/m³",
+      "description": "Air density at sea level (ρ)"
+    }
+  },
+  "jensenWakeModel": {
+    "description": "Constants specific to the Jensen Wake Model",
+    "axialInductionFactor": {
+      "value": 0.33333333333,
+      "formula": "1/3",
+      "description": "Axial induction factor for Betz limit (a). At the Betz limit, a = 1/3, which maximizes power extraction. This means the wind speed at the rotor plane is u(1-a) = 2u/3, and the wind speed far downstream is u(1-2a) = u/3."
+    },
+    "powerCoefficient": {
+      "value": 0.59259259259,
+      "formula": "16/27",
+      "description": "Power coefficient for Betz limit (Cp). Formula: Cp = 4a(1-a)². With a = 1/3: Cp = 4(1/3)(2/3)² = 16/27 ≈ 0.5926. This is the maximum theoretical efficiency for power extraction from the wind according to the Betz limit."
+    }
+  },
+  "animation": {
+    "description": "Constants for animation and visualization",
+    "baseParticleSpeed": {
+      "value": 1.5,
+      "unit": "pixels per frame (at 60 fps) at base wind speed, at the zoom level that fits the grid",
+      "description": "Base on-screen speed of the wind particles. Particles are anchored to the water, so they move faster on screen when zoomed in, and slow down inside wakes (local speed u(1 - d))."
+    },
+    "baseWindSpeed": {
+      "value": 10,
+      "unit": "m/s",
+      "description": "Reference wind speed for animation scaling"
+    },
+    "baseAnimationDuration": {
+      "value": 3,
+      "unit": "seconds",
+      "description": "Base animation duration for UI overlay wind particles at base wind speed"
+    },
+    "particleCount": {
+      "value": 30,
+      "description": "Minimum number of animated wind particles on canvas (more are added for larger viewports)"
+    },
+    "windFlowLineCount": {
+      "value": 5,
+      "description": "Number of animated wind flow lines in UI overlay"
+    }
+  },
+  "visualization": {
+    "description": "Constants for visual representation",
+    "turbineHoverRadius": {
+      "value": 20,
+      "unit": "pixels",
+      "description": "Hover detection radius for turbine tooltips"
+    }
+  },
+  "unitConversion": {
+    "description": "Unit conversion constants",
+    "wattsToMW": {
+      "value": 1000000,
+      "description": "Conversion factor from Watts to Megawatts"
+    }
+  },
+  "optimization": {
+    "description": "Optimization algorithm constraints",
+    "maxOptimalSolverCombinations": {
+      "value": 54627300,
+      "formula": "binom(30, 11)",
+      "description": "Maximum number of combinations allowed for the optimal Rust solver. This is the binomial coefficient C(30, 11) = 54,627,300. Beyond this threshold, the solver becomes computationally infeasible and users should use heuristic solvers instead or reduce the problem size."
+    }
+  },
+  "uiControls": {
+    "description": "UI control constraints and default values",
+    "gridConfiguration": {
+      "description": "Grid configuration slider constraints",
+      "rows": {
+        "min": 2,
+        "max": 30,
+        "step": 1,
+        "description": "Number of rows in the wind farm grid"
+      },
+      "cols": {
+        "min": 2,
+        "max": 30,
+        "step": 1,
+        "description": "Number of columns in the wind farm grid"
+      },
+      "rowSpacing": {
+        "min": 50,
+        "max": 500,
+        "step": 10,
+        "unit": "meters",
+        "description": "Spacing between rows in the grid"
+      },
+      "colSpacing": {
+        "min": 50,
+        "max": 500,
+        "step": 10,
+        "unit": "meters",
+        "description": "Spacing between columns in the grid"
+      }
+    },
+    "windParameters": {
+      "description": "Wind and turbine parameter constraints",
+      "windSpeed": {
+        "min": 5,
+        "max": 25,
+        "step": 1,
+        "unit": "m/s",
+        "description": "Wind speed range for simulations"
+      },
+      "rotorRadius": {
+        "min": 20,
+        "max": 80,
+        "step": 1,
+        "unit": "meters",
+        "description": "Turbine rotor radius range"
+      },
+      "wakeDecay": {
+        "min": 0.01,
+        "max": 0.2,
+        "step": 0.005,
+        "description": "Wake decay constant (α) for Jensen wake model"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+.DS_Store
+.vscode/
+.idea/
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Rust build artifacts
+rust_src/*/target/
+# Stale build directories from the pre-rust_src layout
+/optimal_rust_solver/
+/greedy_rust_solver/
+/random_rust_solver/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend_BACKUP/
+
+# Runtime state written by start.sh
+run_config.json

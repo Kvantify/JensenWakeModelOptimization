@@ -1,0 +1,22 @@
+[package]
+name = "random_rust_solver"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "random_rust_solver"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"] }
+numpy = "0.22"
+rand = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# Optional CPU-specific optimizations
+# RUSTFLAGS="-C target-cpu=native"
